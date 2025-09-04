@@ -1,0 +1,18 @@
+{% load static %}
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for serie in series %}
+    <div class="col">
+      <div class="card h-100 shadow-sm">
+        <img src="{% static serie.imagen_url %}" class="card-img-top thumb" alt="{{ serie.titulo }}">
+        <div class="card-body">
+          <h5 class="card-title">{{ serie.titulo }}</h5>
+          <p class="card-text">{{ serie.descripcion|truncatewords:20 }}</p>
+          <a href="{% url 'catalogo:serie_detail' serie.slug %}" class="btn btn-warning">Ver Serie</a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p>No hay series disponibles.</p>
+    {% endfor %}
+  </div>
+  

@@ -1,0 +1,7 @@
+{% extends 'catalogo/base.html' %}
+{% load static %}
+{% block title %}Buscar Series{% endblock %}
+{% block content %}
+<h2 class="mb-4">Resultados de búsqueda: "{{ query }}"</h2>
+{% include 'catalogo/series_list.html' %}
+{% endblock %}

@@ -1,0 +1,26 @@
+# Python
+*.pyc
+*.pyo
+__pycache__/
+*.pyd
+
+# Django
+db.sqlite3
+/staticfiles/
+*.log
+*.pot
+*.py[cod]
+*.sqlite3
+*.swp
+
+# macOS
+.DS_Store
+
+# IDE / Editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Node / JS (si llegas a usarlo)
+node_modules/

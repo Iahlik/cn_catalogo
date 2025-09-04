@@ -1,0 +1,50 @@
+{% extends 'catalogo/base.html' %}
+{% load static %}
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+
+<!-- Banner compacto estilo Cartoon Network -->
+<div class="p-3 mb-4 rounded bg-dark text-white text-center shadow-sm">
+  <h1 class="fw-bold">Bienvenido al catálogo de series de Cartoon Network</h1>
+  <p class="lead">Explora tus series animadas favoritas y descubre nuevas aventuras.</p>
+  <a href="{% url 'catalogo:series' %}" class="btn btn-warning btn-lg mt-3">Ver todas las series</a>
+</div>
+
+
+<div id="carouselSeries" class="carousel slide mb-4" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    {% for serie in series|slice:":8" %}
+    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+
+      <!-- Imagen que cubre todo el carrusel -->
+      <img src="{% static serie.imagen_url %}" 
+           alt="{{ serie.titulo }}"
+           class="carousel-img">
+
+      <!-- Reseña centrada sobre la imagen -->
+      <div class="carousel-caption d-flex flex-column justify-content-center align-items-center">
+        <h5>{{ serie.titulo }}</h5>
+        <p>{{ serie.resenia|truncatewords:20 }}</p>
+      </div>
+
+    </div>
+    {% endfor %}
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselSeries" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Anterior</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselSeries" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Siguiente</span>
+  </button>
+</div>
+
+
+<!-- Lista completa de series -->
+<h2 class="mb-4">Todas las Series</h2>
+{% include 'catalogo/series_list.html' %}
+
+{% endblock %}

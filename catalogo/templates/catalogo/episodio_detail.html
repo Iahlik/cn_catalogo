@@ -1,0 +1,25 @@
+{% extends 'catalogo/base.html' %}
+{% load static %}
+{% block title %}{{ episodio.codigo }} — {{ episodio.titulo }}{% endblock %}
+{% block content %}
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'catalogo:index' %}">Series</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'catalogo:serie_detail' slug %}">{{ serie.titulo }}</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'catalogo:temporada_detail' slug temp_slug %}">{{ temporada.nombre }}</a></li>
+      <li class="breadcrumb-item active" aria-current="page">{{ episodio.codigo }}</li>
+    </ol>
+  </nav>
+
+  <div class="row g-4">
+    <div class="col-md-5">
+      <img src="{% static 'catalogo/img/' %}{{ episodio.poster }}" class="img-fluid rounded object-cover" alt="{{ episodio.titulo }}">
+    </div>
+    <div class="col-md-7">
+      <h1 class="h3">{{ episodio.codigo }} — {{ episodio.titulo }}</h1>
+      <p class="text-muted mb-2">Duración: {{ episodio.duracion }}</p>
+      <p>{{ episodio.sinopsis }}</p>
+      <a href="{% url 'catalogo:temporada_detail' slug temp_slug %}" class="btn btn-secondary">Volver a la temporada</a>
+    </div>
+  </div>
+{% endblock %}
